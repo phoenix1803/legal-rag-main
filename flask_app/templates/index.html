@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Legal RAG Demo</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; }
+    input[type=text] { width: 70%; padding: 0.5rem; }
+    button { padding: 0.55rem 1rem; }
+    .result { margin-top: 1rem; padding: 0.75rem; border: 1px solid #ddd; }
+    .meta { color: #444; font-size: 0.9rem; margin-bottom: 0.5rem; }
+  </style>
+</head>
+<body>
+  <h2>Legal RAG Demo</h2>
+  <form method="post">
+    <input type="text" name="query" value="{{ query }}" placeholder="Enter legal question" required />
+    <button type="submit">Search</button>
+  </form>
+
+  {% for r in results %}
+    <div class="result">
+      <div class="meta">{{ r.doc_id }} | {{ r.doc_name }} | {{ r.section_type }} | score={{ "%.4f"|format(r.score) }}</div>
+      <div>{{ r.text }}</div>
+    </div>
+  {% endfor %}
+</body>
+</html>
